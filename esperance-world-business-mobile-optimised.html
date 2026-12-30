@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>ESPERANCE WORLD BUSINESS | Import and Export</title>
+<meta name="description" content="ESPERANCE WORLD BUSINESS — Import and Export booking desk for parcels and money transfers.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f6f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e3554'/%3E%3Cpath d='M18 15h29v8H27v8h17v8H27v10h-9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --page:#f3f6f4;
+  --surface:#ffffff;
+  --surface-soft:#f7faf8;
+  --ink:#172b28;
+  --muted:#71817c;
+  --line:#e1e9e5;
+  --accent:#147565;
+  --accent-dark:#0d594d;
+  --accent-soft:#e8f4f0;
+  --success:#167653;
+  --warning:#94602b;
+  --shadow:0 18px 48px rgba(28,61,52,.075);
+  --shadow-soft:0 8px 24px rgba(28,61,52,.055);
+  box-sizing:border-box;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#101a18;--surface:#172521;--surface-soft:#1d302a;--ink:#edf6f1;
+  --muted:#a4b8ae;--line:#31483f;--accent:#72c9b4;--accent-dark:#a1e0cf;
+  --accent-soft:#203d34;--success:#8ad8b8;--warning:#e8bc83;
+  --shadow:0 18px 48px rgba(0,0,0,.22);--shadow-soft:0 8px 24px rgba(0,0,0,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  background:radial-gradient(ellipse at 50% -15%,rgba(20,117,101,.105),transparent 42%),var(--page);
+  font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+main{width:min(100% - 44px,920px);margin:34px auto 72px}
+header{
+  position:relative;display:flex;align-items:center;gap:16px;padding:5px 2px 24px;
+  border-bottom:1px solid var(--line);
+}
+.brand-logo,.brand-fallback{
+  width:58px;height:58px;flex:0 0 58px;border-radius:18px;object-fit:contain;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-soft);padding:5px;
+}
+.brand-fallback{
+  display:grid;place-items:center;color:white;font-size:1.15rem;font-weight:850;letter-spacing:-1.5px;
+  background:linear-gradient(145deg,#1d8b77,#0b4d43);border:0;box-shadow:0 9px 22px rgba(12,93,78,.22);
+}
+#brandLogo{display:none}
+.brand-copy{min-width:0;flex:1}
+h1{font-size:clamp(1.08rem,3vw,1.34rem);line-height:1.15;letter-spacing:.035em;margin:0;font-weight:800}
+.subtitle{color:var(--muted);font-size:.76rem;margin:6px 0 0;letter-spacing:.17em;text-transform:uppercase;font-weight:700}
+.brand-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:.76rem;font-weight:700;white-space:nowrap}
+.brand-chip:before{content:"";width:7px;height:7px;border-radius:50%;background:#2ca785;box-shadow:0 0 0 4px rgba(44,167,133,.12)}
+.hero-intro{padding:32px 0 21px;display:flex;align-items:flex-end;justify-content:space-between;gap:22px}
+.hero-copy{max-width:650px}
+.eyebrow,.section-kicker{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 9px}
+.hero-intro h2{font-size:clamp(1.75rem,4.6vw,2.65rem);line-height:1.09;letter-spacing:-.055em;margin:0;font-weight:760;max-width:620px}
+.hero-intro .hero-description{max-width:540px;color:var(--muted);margin:11px 0 0;font-size:.98rem}
+.hero-mark{width:112px;height:82px;flex:0 0 112px;border-radius:24px;position:relative;overflow:hidden;background:linear-gradient(145deg,#1b8571,#0b554a);box-shadow:0 16px 30px rgba(13,94,78,.16)}
+.hero-mark:before,.hero-mark:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.28);border-radius:50%;transform:rotate(-28deg)}
+.hero-mark:before{width:136px;height:53px;left:-18px;top:13px}
+.hero-mark:after{width:118px;height:40px;left:9px;top:21px}
+.hero-mark span{position:absolute;z-index:1;left:18px;top:19px;color:#fff;font-size:1.35rem;font-weight:800;letter-spacing:-.06em}
+details.brand-settings{
+  margin:0 0 17px;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:0 17px;box-shadow:var(--shadow-soft);
+}
+details.brand-settings summary{cursor:pointer;padding:13px 0;font-weight:700;color:var(--ink);font-size:.88rem;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.brand-settings summary::-webkit-details-marker{display:none}
+details.brand-settings summary:after{content:"＋";font-size:1.05rem;color:var(--accent)}
+details.brand-settings[open] summary:after{content:"−"}
+.brand-fields{border-top:1px solid var(--line);padding:13px 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.brand-fields p{margin:7px 0 0;color:var(--muted);font-size:.8rem}
+.brand-fields input[type=file]{padding:8px;font-size:.82rem}
+.brand-action{margin-top:8px;background:var(--surface-soft);color:var(--ink);border:1px solid var(--line);font-size:.82rem;padding:8px 11px;width:auto;min-height:36px}
+.card{margin-top:17px;padding:27px;background:var(--surface);border:1px solid var(--line);border-radius:21px;box-shadow:var(--shadow)}
+h2{font-size:1.2rem;margin:0 0 16px;letter-spacing:-.025em}
+#bookingHeading{margin:0;font-size:1.25rem}
+.card-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:20px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.card-heading-copy p{margin:5px 0 0;color:var(--muted);font-size:.87rem}
+.card-tag{padding:6px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-dark);font-size:.72rem;font-weight:800;letter-spacing:.07em;white-space:nowrap}
+.form-section{margin:0 0 21px}
+.section-kicker{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--muted);font-size:.68rem}
+.section-kicker:after{content:"";height:1px;background:var(--line);flex:1}
+label{display:block;margin:10px 0 0;font-weight:650;font-size:.84rem;color:var(--ink)}
+input,select,textarea,button{
+  font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:11px 13px;width:100%;margin-top:6px;min-height:46px;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease,transform .18s ease;
+}
+textarea{resize:vertical;min-height:92px;line-height:1.55}
+input::placeholder,textarea::placeholder{color:#9aa9a2}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 13%,transparent)}
+input[readonly]{background:var(--accent-soft);font-weight:750;color:var(--accent-dark);border-color:transparent}
+input:disabled,select:disabled{opacity:.78;background:var(--surface-soft)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fee-input{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:8px}
+.fee-input select,.fee-input input{min-width:0}
+.hint{font-size:.8rem;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.rate-note{margin:13px 0 0;padding:11px 14px;border-radius:11px;background:var(--accent-soft);color:var(--accent-dark);font-size:.87rem;border:1px solid color-mix(in srgb,var(--accent) 13%,transparent)}
+#code{margin:17px 0 20px;padding:13px 16px;border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:12px;background:linear-gradient(90deg,var(--accent-soft),var(--surface-soft));text-align:center;font-size:1.65rem;font-weight:850;letter-spacing:.055em;color:var(--accent-dark)}
+button{cursor:pointer;font-weight:700;background:var(--surface-soft);min-height:43px}
+button:hover{transform:translateY(-1px);box-shadow:var(--shadow-soft)}
+button:active{transform:translateY(0)}
+.primary{background:linear-gradient(135deg,#18816f,#0b5e50);color:#fff;border:0;font-weight:800;min-height:52px;box-shadow:0 9px 20px rgba(13,102,86,.2);letter-spacing:.01em}
+.primary:hover{filter:brightness(1.04);box-shadow:0 12px 24px rgba(13,102,86,.25)}
+.translate-button{border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));color:var(--accent-dark);background:var(--accent-soft);min-height:40px;padding:9px 13px;width:auto;font-size:.85rem}
+.status-message{min-height:1.45em;color:var(--muted);font-size:.83rem;margin:7px 0}
+#bookings{margin-top:18px}
+#bookings h2{margin-bottom:0}
+#list{list-style:none;padding:0;margin:17px 0 0}
+.check-label{display:flex;align-items:center;gap:9px;font-weight:650;padding-top:28px;color:var(--ink)}
+.check-label input{width:17px;height:17px;min-height:0;margin:0;accent-color:var(--accent)}
+details.translation-settings{margin:12px 0 8px;background:var(--surface-soft);border:1px solid var(--line);border-radius:11px;padding:0 13px}
+details.translation-settings summary{cursor:pointer;padding:11px 0;font-weight:700;color:var(--accent-dark);font-size:.84rem;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.translation-settings summary::-webkit-details-marker{display:none}
+details.translation-settings summary:after{content:"＋"}
+details.translation-settings[open] summary:after{content:"−"}
+.translation-settings-inner{border-top:1px solid var(--line);padding:5px 0 12px}
+.booking{background:var(--surface-soft);border:1px solid var(--line);border-radius:13px;padding:15px 16px;margin:0 0 11px;overflow-wrap:anywhere}
+.booking-main{font-weight:780;margin-bottom:6px;letter-spacing:-.01em}
+.booking-detail{font-size:.84rem;color:var(--muted);margin:3px 0;line-height:1.55}
+.booking select{max-width:220px;min-height:38px;padding:7px 10px;margin-top:11px;font-size:.82rem}
+.empty{color:var(--muted);text-align:center;padding:28px 15px;border:1px dashed var(--line);border-radius:13px;background:var(--surface-soft)}
+footer{padding:22px 0 0;text-align:center;color:var(--muted);font-size:.76rem;letter-spacing:.025em}
+@media(max-width:640px){
+  main{width:min(100% - 28px,920px);margin:18px auto 42px}
+  header{padding-bottom:18px;gap:12px}.brand-logo,.brand-fallback{width:50px;height:50px;flex-basis:50px;border-radius:15px}
+  .brand-chip{font-size:0;padding:9px}.brand-chip:before{margin:0}
+  .hero-intro{padding:25px 0 18px}.hero-mark{width:76px;height:70px;flex-basis:76px;border-radius:19px}.hero-mark:before{left:-30px}.hero-mark:after{left:-4px}.hero-mark span{left:13px;top:20px;font-size:1.15rem}
+  .card{padding:20px 17px;border-radius:17px}.row{gap:9px}.fee-input{grid-template-columns:minmax(0,1fr) 100px}
+}
+@media(max-width:470px){
+  main{width:min(100% - 22px,920px);margin:12px auto 34px}
+  h1{font-size:1rem;letter-spacing:0}.subtitle{font-size:.66rem;letter-spacing:.14em}
+  .hero-intro{align-items:flex-start}.hero-mark{width:57px;height:57px;flex-basis:57px;border-radius:16px}.hero-mark span{left:10px;top:17px;font-size:1rem}
+  .hero-mark:before{width:100px;height:40px;left:-27px;top:9px}.hero-mark:after{width:86px;height:32px;left:-5px;top:13px}
+  .hero-intro h2{font-size:1.78rem}.hero-intro .hero-description{font-size:.9rem}
+  .brand-fields{grid-template-columns:1fr;gap:12px}
+  .row{grid-template-columns:1fr;gap:0}.check-label{padding-top:12px}
+  .card-heading{align-items:flex-start}.card-tag{font-size:.65rem}
+  #code{font-size:1.4rem;padding:11px}
+  .fee-input{grid-template-columns:minmax(0,1fr) 106px}
+}
+/* Mobile-first refinements for current iOS Safari and Android Chrome */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:16px}
+body{min-height:100vh;min-height:100svh;overflow-x:hidden;overscroll-behavior-y:contain}
+main{min-width:0}
+header,.hero-intro,.card-heading,.row,.fee-input,.brand-fields{min-width:0}
+.brand-copy,.card-heading-copy,.hero-copy{min-width:0}
+input,select,textarea,button{max-width:100%;min-width:0;-webkit-tap-highlight-color:transparent}
+input,select,textarea{font-size:16px;line-height:1.35;scroll-margin-bottom:24px}
+select{padding-right:34px}
+textarea{min-height:112px}
+button{min-height:48px;touch-action:manipulation}
+label{line-height:1.4}
+input[type=checkbox]{width:22px;height:22px;min-height:22px;flex:0 0 22px;accent-color:var(--accent)}
+.check-label{min-height:48px;gap:11px;padding-top:18px}
+input[type=file]{min-height:52px;padding:9px;font-size:16px}
+#code{overflow-wrap:anywhere;word-break:break-word}
+.booking{min-width:0}
+.booking select{min-height:46px;width:100%;max-width:100%}
+.status-message{overflow-wrap:anywhere}
+.primary{min-height:54px}
+button:disabled{cursor:wait;opacity:.62;transform:none;box-shadow:none}
+@media(max-width:720px){
+  main{width:calc(100% - 32px);margin:16px auto calc(32px + env(safe-area-inset-bottom))}
+  header{gap:12px;padding:4px 0 17px}
+  .brand-logo,.brand-fallback{width:48px;height:48px;flex-basis:48px;border-radius:14px}
+  h1{font-size:clamp(.93rem,4vw,1.12rem);overflow-wrap:anywhere}
+  .subtitle{font-size:.65rem;letter-spacing:.12em}
+  .hero-intro{padding:23px 0 17px;align-items:center;gap:13px}
+  .hero-intro h2{font-size:clamp(1.65rem,7.1vw,2.15rem);max-width:100%}
+  .hero-intro .hero-description{font-size:.94rem;max-width:48ch}
+  .hero-mark{width:60px;height:60px;flex-basis:60px;border-radius:17px}
+  .hero-mark span{left:10px;top:18px;font-size:1rem}
+  .hero-mark:before{width:104px;height:42px;left:-28px;top:9px}
+  .hero-mark:after{width:88px;height:32px;left:-6px;top:14px}
+  .card{padding:clamp(17px,4.5vw,23px);margin-top:14px;border-radius:18px}
+  .card-heading{align-items:flex-start;gap:10px;padding-bottom:16px;margin-bottom:18px}
+  .card-heading-copy p{font-size:.84rem}
+  .card-tag{font-size:.64rem;padding:6px 8px;white-space:normal;text-align:center}
+  .row{grid-template-columns:minmax(0,1fr);gap:0}
+  .row>label{min-width:0}
+  .fee-input{grid-template-columns:minmax(0,1fr) 108px;gap:8px}
+  .brand-fields{grid-template-columns:minmax(0,1fr);gap:15px}
+  .check-label{padding-top:12px}
+  .form-section{margin-bottom:19px}
+  .section-kicker{font-size:.65rem;letter-spacing:.13em}
+  #code{font-size:1.42rem;margin:14px 0 17px}
+  .translate-button{width:100%;min-height:48px}
+  #f>p:last-of-type{margin-top:18px}
+  footer{padding:20px 8px calc(12px + env(safe-area-inset-bottom));font-size:.7rem}
+}
+@media(max-width:390px){
+  main{width:calc(100% - 24px);margin-top:12px}
+  .hero-intro{align-items:flex-start}
+  .hero-mark{width:48px;height:48px;flex-basis:48px;border-radius:14px;margin-top:5px}
+  .hero-mark span{left:8px;top:14px;font-size:.88rem}
+  .hero-mark:before{width:88px;height:34px;left:-25px;top:8px}
+  .hero-mark:after{width:75px;height:27px;left:-4px;top:12px}
+  .hero-intro h2{font-size:1.58rem}
+  .card{padding:16px 14px}
+  .card-heading{flex-direction:column;align-items:flex-start}
+  .card-tag{white-space:nowrap}
+  .fee-input{grid-template-columns:minmax(0,1fr) 98px;gap:6px}
+  #code{font-size:1.28rem}
+}
+@media(hover:none),(pointer:coarse){
+  button:hover{transform:none;box-shadow:none}
+  button:active{filter:brightness(.97)}
+  input,select,textarea,button,summary{-webkit-user-select:auto;user-select:auto}
+}
+@media(orientation:landscape) and (max-height:520px){
+  main{margin-top:12px;margin-bottom:20px}
+  .hero-intro{padding-top:14px;padding-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div id="brandFallback" class="brand-fallback" aria-hidden="true">EWB</div>
+    <img id="brandLogo" class="brand-logo" alt="ESPERANCE WORLD BUSINESS logo">
+    <div class="brand-copy">
+      <h1>ESPERANCE WORLD BUSINESS</h1>
+      <p class="subtitle">Import and Export</p>
+    </div>
+  </header>
+
+  <section class="hero-intro" aria-label="Welcome">
+    <div class="hero-copy">
+      <p class="eyebrow">Your logistics, thoughtfully managed</p>
+      <h2>A simpler way to move what matters.</h2>
+      <p class="hero-description">Create bookings, calculate parcel fees and keep every shipment moving with confidence.</p>
+    </div>
+    <div class="hero-mark" aria-hidden="true"><span>EWB</span></div>
+  </section>
+
+  <details class="brand-settings">
+    <summary>Company branding <span class="hint">Logo and browser icon</span></summary>
+    <div class="brand-fields">
+      <div>
+        <label for="logoUpload">Company logo</label>
+        <input id="logoUpload" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+        <p>Choose a PNG, JPG, WEBP or SVG image (up to 1 MB). It will appear beside the company name.</p>
+        <button class="brand-action" type="button" id="removeLogo">Remove logo / use EWB letters</button>
+      </div>
+      <div>
+        <label for="faviconUpload">Browser favicon</label>
+        <input id="faviconUpload" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon">
+        <p>Choose an image (up to 512 KB) for the browser tab icon.</p>
+        <button class="brand-action" type="button" id="resetFavicon">Restore default favicon</button>
+      </div>
+    </div>
+  </details>
+
+  <section class="card" aria-labelledby="bookingHeading">
+    <div class="card-heading">
+      <div class="card-heading-copy"><p class="section-kicker">Booking desk</p><h2 id="bookingHeading">Create a new booking</h2><p>Enter the route and contact details to get started.</p></div>
+      <span class="card-tag">NEW BOOKING</span>
+    </div>
+    <form id="f">
+      <div class="form-section">
+      <p class="section-kicker">01 &nbsp; Route and booking type</p>
+      <label for="type">Booking type
+        <select id="type"><option>Parcel</option><option>Money</option></select>
+      </label>
+      <div class="row">
+        <label for="from">From <select id="from"></select></label>
+        <label for="to">To <select id="to"></select></label>
+      </div>
+      </div>
+      <div class="form-section">
+      <p class="section-kicker">02 &nbsp; Sender and receiver</p>
+      <div id="code" aria-live="polite">—</div>
+
+      <div class="row">
+        <label for="sender">Sender name <input id="sender" autocomplete="name" required></label>
+        <label for="senderPhone">Sender phone number <input id="senderPhone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="e.g. +27 82 123 4567" required></label>
+      </div>
+      <div class="row">
+        <label for="receiver">Receiver name <input id="receiver" required></label>
+        <label for="phone">Receiver phone number <input id="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="e.g. +243 812 345 678" required></label>
+      </div>
+      </div>
+
+      <div class="form-section">
+      <p class="section-kicker">03 &nbsp; Weight and fees</p>
+      <div class="row">
+        <label><span id="ql">Weight (kg)</span> <input id="qty" type="number" min="0.01" step="0.01" inputmode="decimal" required></label>
+        <label for="fee"> <span id="feeLabel">Fee (ZAR)</span>
+          <div class="fee-input">
+            <input id="fee" type="number" min="0" step="0.01" inputmode="decimal" required readonly>
+            <select id="feeCurrency" aria-label="Fee currency">
+              <option value="USD">USD ($)</option>
+              <option value="ZAR">ZAR (R)</option>
+            </select>
+          </div>
+        </label>
+      </div>
+      <p id="rateNote" class="rate-note">Parcel tariff: R150 per kg. The fee is calculated automatically in Rands.</p>
+      </div>
+
+      <div class="form-section">
+      <p class="section-kicker">04 &nbsp; Parcel contents and translation</p>
+      <label for="items">Items being sent, in English <textarea id="items" rows="3" placeholder="Describe the parcel contents"></textarea></label>
+      <div class="row">
+        <label for="lang">Translate into
+          <select id="lang"><option value="fr">French (Congo)</option><option value="ln">Lingala</option></select>
+        </label>
+        <label class="check-label" for="autoTranslate"><input id="autoTranslate" type="checkbox"> Auto-translate when I pause typing</label>
+      </div>
+      <details class="translation-settings">
+        <summary>Lingala automatic translation setup</summary>
+        <div class="translation-settings-inner">
+          <label for="translationApiKey">Google Cloud Translation API key
+            <input id="translationApiKey" type="password" autocomplete="off" placeholder="Paste your API key to enable Lingala translation">
+          </label>
+          <p class="hint">A Google Cloud Translation API key is required for Lingala. The key stays in this page's memory and is not saved in browser storage. For a public website, connect translation through a secure server instead of exposing an API key in the browser.</p>
+        </div>
+      </details>
+      <p><button type="button" class="translate-button" id="tr">Translate items now</button></p>
+      <p id="tmsg" class="status-message" role="status" aria-live="polite">Automatic translation is off. Enable it to translate after you pause typing.</p>
+      <p class="hint">Privacy note: when translation is enabled or requested, the item description is sent over the internet to the selected translation provider.</p>
+      <label for="translated">Translation (check and correct) <textarea id="translated" rows="3"></textarea></label>
+      </div>
+      <p><button class="primary" type="submit">Save booking</button></p>
+      <p id="msg" class="status-message" role="status"></p>
+    </form>
+  </section>
+
+  <section id="bookings" class="card" aria-labelledby="bookingsHeading">
+    <div class="card-heading">
+      <div class="card-heading-copy"><p class="section-kicker">Manage shipments</p><h2 id="bookingsHeading">Your bookings</h2><p>Review booking details and update shipment status.</p></div>
+      <span class="card-tag">ACTIVITY</span>
+    </div>
+    <ul id="list"></ul>
+  </section>
+  <footer>ESPERANCE WORLD BUSINESS &nbsp;·&nbsp; IMPORT AND EXPORT</footer>
+</main>
+<script>
+'use strict';
+const BRANCHES={JHB:'Johannesburg',CT:'Cape Town',K3:'Kinshasa Kasavubu',K2:'Kinshasa Masina',L2:'Lubumbashi',L1:'Luanda',BZ:'Brazzaville'};
+const STATUSES=['Received','In transit','Arrived','Collected'];
+const PARCEL_RATE_ZAR=150;
+const DEFAULT_FAVICON="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e3554'/%3E%3Cpath d='M18 15h29v8H27v8h17v8H27v10h-9z' fill='%23fff'/%3E%3C/svg%3E";
+const $=id=>document.getElementById(id);
+let bookings=[];
+try{const saved=JSON.parse(localStorage.getItem('bookings')||localStorage.getItem('ewbBookings')||'[]');bookings=Array.isArray(saved)?saved:[]}catch(error){bookings=[]}
+
+for(const code in BRANCHES){
+  $('from').add(new Option(BRANCHES[code]+' ('+code+')',code));
+  $('to').add(new Option(BRANCHES[code]+' ('+code+')',code));
+}
+$('from').value='CT';
+$('to').value='K3';
+
+function nextBooking(){
+  const type=$('type').value;
+  const route=$('from').value+$('to').value;
+  const date=new Date();
+  const month=date.getMonth()+1;
+  const year=date.getFullYear();
+  const sequence=1+Math.max(0,...bookings.filter(item=>item.t===type&&item.r===route&&(type==='Money'||(item.m===month&&item.y===year))).map(item=>Number(item.n)||0));
+  const number=String(sequence).padStart(3,'0');
+  return{t:type,r:route,n:sequence,m:month,y:year,code:type==='Parcel'?number+'/'+String(month).padStart(2,'0')+route:number+route};
+}
+function persistBookings(){
+  try{localStorage.setItem('bookings',JSON.stringify(bookings));}
+  catch(error){$('msg').textContent='This browser could not save the booking locally. It may be lost when you close this page.';}
+}
+function moneyLabel(amount,currency){
+  const value=Number(amount);
+  if(!Number.isFinite(value))return '—';
+  const formatted=value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  return currency==='ZAR'?'R'+formatted:'$'+formatted;
+}
+function syncFee(){
+  const isParcel=$('type').value==='Parcel';
+  $('ql').textContent=isParcel?'Weight (kg)':'Amount (USD)';
+  $('feeLabel').textContent=isParcel?'Fee (R150 per kg)':'Fee (USD or ZAR)';
+  $('rateNote').hidden=!isParcel;
+  $('feeCurrency').disabled=isParcel;
+  $('fee').readOnly=isParcel;
+  if(isParcel){
+    $('feeCurrency').value='ZAR';
+    const weight=Number($('qty').value);
+    $('fee').value=Number.isFinite(weight)&&weight>0?(weight*PARCEL_RATE_ZAR).toFixed(2):'';
+  }
+}
+function renderBookings(){
+  const sameBranch=$('from').value===$('to').value;
+  $('code').textContent=sameBranch?'Choose two different branches':nextBooking().code;
+  const entries=bookings.slice().reverse().map(item=>{
+    const li=document.createElement('li');
+    li.className='booking';
+    const title=document.createElement('div');
+    title.className='booking-main';
+    title.textContent=item.t+' booking '+item.code+' ('+(item.y||'')+')';
+    const details=document.createElement('div');
+    details.className='booking-detail';
+    const qtyText=item.t==='Parcel'?(item.qty+' kg'):(item.qty+' USD');
+    const feeCurrency=item.feeCurrency||'USD';
+    details.textContent='Sender: '+(item.sender||'—')+' · '+(item.senderPhone||'No sender phone')+' | Receiver: '+(item.receiver||'—')+' · '+(item.phone||'No receiver phone')+' | '+qtyText+' | Fee: '+moneyLabel(item.fee,feeCurrency);
+    li.append(title,details);
+    if(item.items){
+      const contents=document.createElement('div');
+      contents.className='booking-detail';
+      contents.textContent='Items: '+item.items+(item.translated?' | Translation: '+item.translated:'');
+      li.append(contents);
+    }
+    const status=document.createElement('select');
+    status.setAttribute('aria-label','Status of '+item.code);
+    STATUSES.forEach(value=>status.add(new Option(value)));
+    status.value=item.status||STATUSES[0];
+    status.onchange=()=>{item.status=status.value;persistBookings();};
+    li.append(status);
+    return li;
+  });
+  if(!entries.length){
+    const empty=document.createElement('li');
+    empty.className='empty';
+    empty.textContent='No bookings yet. Save a booking above to see it here.';
+    entries.push(empty);
+  }
+  $('list').replaceChildren(...entries);
+}
+let previousType=$('type').value;
+for(const id of ['type','from','to'])$(id).addEventListener('change',()=>{
+  if(id==='type'&&$('type').value==='Money'&&previousType==='Parcel')$('feeCurrency').value='USD';
+  if(id==='type')previousType=$('type').value;
+  syncFee();renderBookings();
+});
+$('qty').addEventListener('input',syncFee);
+
+$('f').addEventListener('submit',event=>{
+  event.preventDefault();
+  if($('from').value===$('to').value){$('msg').textContent='Choose a different destination branch.';return;}
+  syncFee();
+  if(!$('f').reportValidity())return;
+  const booking=nextBooking();
+  for(const key of ['sender','senderPhone','receiver','phone','qty','fee','items','translated'])booking[key]=$(key).value.trim();
+  booking.feeCurrency=$('feeCurrency').value;
+  booking.status=STATUSES[0];
+  bookings.push(booking);
+  persistBookings();
+  $('msg').textContent='Saved booking '+booking.code+'.';
+  for(const key of ['sender','senderPhone','receiver','phone','qty','fee','items','translated'])$(key).value='';
+  $('tmsg').textContent=$('autoTranslate').checked?'Automatic translation is on. Type your next items and pause to translate.':'Automatic translation is off.';
+  translationRequestId++;
+  clearTimeout(translationTimer);
+  syncFee();
+  renderBookings();
+});
+
+let translationTimer=null;
+let translationRequestId=0;
+
+function splitForTranslation(text,maxBytes=450){
+  const words=text.trim().split(/\s+/);
+  const chunks=[];
+  let current='';
+  for(const word of words){
+    const candidate=current?current+' '+word:word;
+    if(new TextEncoder().encode(candidate).length>maxBytes&&current){
+      chunks.push(current);
+      current=word;
+    }else current=candidate;
+  }
+  if(current)chunks.push(current);
+  return chunks;
+}
+
+async function translateFrench(text){
+  const paragraphs=text.split(/\n/);
+  const translatedParagraphs=[];
+  for(const paragraph of paragraphs){
+    if(!paragraph.trim()){translatedParagraphs.push('');continue;}
+    const chunks=splitForTranslation(paragraph);
+    const translatedChunks=[];
+    for(const chunk of chunks){
+      const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(chunk)+'&langpair=en%7Cfr&mt=1';
+      const response=await fetch(url,{method:'GET',headers:{'Accept':'application/json'}});
+      if(!response.ok)throw new Error('The French translation service is unavailable (HTTP '+response.status+').');
+      const data=await response.json();
+      if(Number(data.responseStatus)!==200||!data.responseData||!data.responseData.translatedText){
+        throw new Error(data.responseDetails||'The French translation service did not return a translation.');
+      }
+      translatedChunks.push(data.responseData.translatedText);
+    }
+    translatedParagraphs.push(translatedChunks.join(' '));
+  }
+  return translatedParagraphs.join('\n');
+}
+
+async function translateWithGoogle(text,target,apiKey){
+  const url='https://translation.googleapis.com/language/translate/v2?key='+encodeURIComponent(apiKey);
+  const response=await fetch(url,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({q:text,source:'en',target,format:'text'})
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok){
+    const message=data&&data.error&&data.error.message;
+    throw new Error(message||'Google Cloud Translation could not complete the request.');
+  }
+  const translated=data&&data.data&&data.data.translations&&data.data.translations[0]&&data.data.translations[0].translatedText;
+  if(!translated)throw new Error('The translation service returned an empty result.');
+  return translated;
+}
+
+async function translateItems(automatic=false){
+  const source=$('items').value.trim();
+  const target=$('lang').value;
+  const apiKey=$('translationApiKey').value.trim();
+  const say=message=>$('tmsg').textContent=message;
+  const requestId=++translationRequestId;
+  if(!source){say('Type the items first.');return;}
+  if(target==='ln'&&!apiKey){
+    say('To translate into Lingala automatically, add a Google Cloud Translation API key in the setup section below.');
+    $('translationApiKey').focus();
+    return;
+  }
+  $('tr').disabled=true;
+  say(automatic?'Automatically translating...':'Translating...');
+  try{
+    const result=apiKey
+      ?await translateWithGoogle(source,target,apiKey)
+      :await translateFrench(source);
+    if(requestId!==translationRequestId)return;
+    if($('items').value.trim()===source&&$('lang').value===target){
+      $('translated').value=result;
+      say('Translation ready. Please check names, quantities and item descriptions before saving.');
+    }else say('The item description or language changed. Translate again.');
+  }catch(error){
+    if(requestId!==translationRequestId)return;
+    const detail=error&&error.message?error.message:'Unknown translation error.';
+    say('Automatic translation failed: '+detail+' You can still enter or correct the translation manually.');
+  }finally{
+    if(requestId===translationRequestId)$('tr').disabled=false;
+  }
+}
+
+function scheduleAutoTranslation(){
+  clearTimeout(translationTimer);
+  if(!$('autoTranslate').checked)return;
+  translationTimer=setTimeout(()=>translateItems(true),900);
+}
+
+$('items').addEventListener('input',()=>{
+  translationRequestId++;
+  clearTimeout(translationTimer);
+  $('translated').value='';
+  $('tr').disabled=false;
+  if($('autoTranslate').checked)scheduleAutoTranslation();
+});
+$('lang').addEventListener('change',()=>{
+  translationRequestId++;
+  $('translated').value='';
+  $('tr').disabled=false;
+  if($('autoTranslate').checked)scheduleAutoTranslation();
+});
+$('autoTranslate').addEventListener('change',()=>{
+  if($('autoTranslate').checked){
+    if($('items').value.trim())scheduleAutoTranslation();
+    else $('tmsg').textContent='Automatic translation is on. Type your items and pause to translate.';
+  }else{
+    clearTimeout(translationTimer);
+    translationRequestId++;
+    $('tr').disabled=false;
+    $('tmsg').textContent='Automatic translation is off.';
+  }
+});
+$('translated').addEventListener('input',()=>{
+  translationRequestId++;
+  clearTimeout(translationTimer);
+  $('tr').disabled=false;
+});
+$('tr').addEventListener('click',()=>translateItems(false));
+
+function loadBranding(){
+  try{
+    const logo=localStorage.getItem('ewbLogo');
+    const favicon=localStorage.getItem('ewbFavicon');
+    if(logo)showLogo(logo);
+    if(favicon)$('appFavicon').href=favicon;
+  }catch(error){/* Branding can still be uploaded for this session if storage is unavailable. */}
+}
+function showLogo(dataUrl){
+  $('brandLogo').src=dataUrl;
+  $('brandLogo').style.display='block';
+  $('brandFallback').style.display='none';
+}
+function readImage(file,maxBytes,callback){
+  if(!file)return;
+  if(!file.type.startsWith('image/')){alert('Please choose an image file.');return;}
+  if(file.size>maxBytes){alert('That image is too large. Please choose a smaller file.');return;}
+  const reader=new FileReader();
+  reader.onload=()=>callback(String(reader.result));
+  reader.onerror=()=>alert('The image could not be read. Please try another file.');
+  reader.readAsDataURL(file);
+}
+$('logoUpload').addEventListener('change',event=>{
+  const file=event.target.files&&event.target.files[0];
+  readImage(file,1024*1024,dataUrl=>{
+    showLogo(dataUrl);
+    try{localStorage.setItem('ewbLogo',dataUrl);}catch(error){alert('The logo is displayed for this session, but your browser could not save it for next time.');}
+  });
+});
+$('faviconUpload').addEventListener('change',event=>{
+  const file=event.target.files&&event.target.files[0];
+  readImage(file,512*1024,dataUrl=>{
+    $('appFavicon').href=dataUrl;
+    try{localStorage.setItem('ewbFavicon',dataUrl);}catch(error){alert('The favicon is set for this session, but your browser could not save it for next time.');}
+  });
+});
+$('removeLogo').addEventListener('click',()=>{
+  $('brandLogo').removeAttribute('src');
+  $('brandLogo').style.display='none';
+  $('brandFallback').style.display='grid';
+  $('logoUpload').value='';
+  try{localStorage.removeItem('ewbLogo');}catch(error){}
+});
+$('resetFavicon').addEventListener('click',()=>{
+  $('appFavicon').href=DEFAULT_FAVICON;
+  $('faviconUpload').value='';
+  try{localStorage.removeItem('ewbFavicon');}catch(error){}
+});
+
+loadBranding();
+syncFee();
+renderBookings();
+</script>
+</body>
+</html>
